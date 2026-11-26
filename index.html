@@ -8,9 +8,88 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Owen's Piggy Bank">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23161816'/%3E%3Ccircle cx='96' cy='46' r='22' fill='none' stroke='%23ffffff' stroke-width='7'/%3E%3Ctext x='96' y='54' font-family='Arial,sans-serif' font-size='25' font-weight='700' fill='%23ffffff' text-anchor='middle'%3E%24%3C/text%3E%3Cpath d='M52 104c0-23 19-40 44-40 16 0 30 7 38 18l11-4c3-1 6 2 5 5l-3 10c2 4 3 8 3 13 0 8-4 15-10 20v12h-14v-6H76v6H62v-13c-6-5-10-12-10-21zm95 14c7 0 11-5 11-11 0-5-4-8-8-8' fill='none' stroke='%23ffffff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M58 67l-8-14 15 7' fill='none' stroke='%23ffffff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='71' cy='96' r='5' fill='%23ffffff'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23161816'/%3E%3Ccircle cx='96' cy='46' r='22' fill='none' stroke='%23ffffff' stroke-width='7'/%3E%3Ctext x='96' y='54' font-family='Arial,sans-serif' font-size='25' font-weight='700' fill='%23ffffff' text-anchor='middle'%3E%24%3C/text%3E%3Cpath d='M52 104c0-23 19-40 44-40 16 0 30 7 38 18l11-4c3-1 6 2 5 5l-3 10c2 4 3 8 3 13 0 8-4 15-10 20v12h-14v-6H76v6H62v-13c-6-5-10-12-10-21zm95 14c7 0 11-5 11-11 0-5-4-8-8-8' fill='none' stroke='%23ffffff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M58 67l-8-14 15 7' fill='none' stroke='%23ffffff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='71' cy='96' r='5' fill='%23ffffff'/%3E%3C/svg%3E">
+<link id="favIcon" rel="icon" type="image/png">
+<link id="appleIcon" rel="apple-touch-icon" sizes="180x180">
 <title>Owen's Piggy Bank</title>
+<script>
+(function(){
+  const c=document.createElement('canvas');
+  c.width=512;c.height=512;
+  const ctx=c.getContext('2d');
+  ctx.fillStyle='#141614';
+  ctx.fillRect(0,0,512,512);
+
+  ctx.strokeStyle='#ffffff';
+  ctx.fillStyle='#ffffff';
+  ctx.lineWidth=16;
+  ctx.lineCap='round';
+  ctx.lineJoin='round';
+
+  // Piggy bank facing left
+  ctx.beginPath();
+  ctx.moveTo(132,268);
+  ctx.quadraticCurveTo(132,196,236,196);
+  ctx.quadraticCurveTo(324,196,356,244);
+  ctx.lineTo(384,236);
+  ctx.quadraticCurveTo(396,233,393,246);
+  ctx.lineTo(384,274);
+  ctx.quadraticCurveTo(390,292,384,312);
+  ctx.quadraticCurveTo(376,334,354,344);
+  ctx.lineTo(354,378);
+  ctx.lineTo(318,378);
+  ctx.lineTo(318,358);
+  ctx.lineTo(222,358);
+  ctx.lineTo(222,378);
+  ctx.lineTo(186,378);
+  ctx.lineTo(186,346);
+  ctx.quadraticCurveTo(154,334,142,306);
+  ctx.lineTo(114,306);
+  ctx.quadraticCurveTo(100,306,100,292);
+  ctx.lineTo(100,280);
+  ctx.quadraticCurveTo(100,268,114,268);
+  ctx.closePath();
+  ctx.stroke();
+
+  // Left ear
+  ctx.beginPath();
+  ctx.moveTo(164,212);
+  ctx.lineTo(146,166);
+  ctx.lineTo(192,198);
+  ctx.closePath();
+  ctx.stroke();
+
+  // Eye
+  ctx.beginPath();
+  ctx.arc(182,254,11,0,Math.PI*2);
+  ctx.fill();
+
+  // Curly tail
+  ctx.beginPath();
+  ctx.moveTo(386,292);
+  ctx.bezierCurveTo(422,292,426,250,398,252);
+  ctx.bezierCurveTo(382,254,386,274,404,270);
+  ctx.stroke();
+
+  // Coin with $ on top
+  ctx.beginPath();
+  ctx.arc(276,126,56,0,Math.PI*2);
+  ctx.fillStyle='#141614';
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle='#ffffff';
+  ctx.font='700 66px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
+  ctx.textAlign='center';
+  ctx.textBaseline='middle';
+  ctx.fillText('$',276,130);
+
+  const pngUrl=c.toDataURL('image/png');
+  const appleEl=document.getElementById('appleIcon');
+  const favEl=document.getElementById('favIcon');
+  if(appleEl)appleEl.href=pngUrl;
+  if(favEl)favEl.href=pngUrl;
+})();
+</script>
 <style>
 :root{color-scheme:dark;--bg:#101310;--panel:#1a201b;--muted:#a5afa6;--green:#72d69a;--line:#303a31}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#1c2b20 0,#101310 42%);color:#f4f7f4;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
@@ -33,7 +112,7 @@ button{border:0;border-radius:13px;padding:14px 16px;font-size:14px;font-weight:
  <div class="stats"><div class="stat"><span class="muted">Setoran bulanan</span><strong>Rp500.000</strong></div><div class="stat"><span class="muted">Jumlah setoran</span><strong id="count">0 kali</strong></div></div>
 </section>
 <section class="card">
- <h2>➕ Tambah setoran</h2>
+ <h2>🪙 Tambah setoran</h2>
  <div class="field"><label for="deposit">Nominal setoran (Rupiah)</label><input id="deposit" type="number" min="1" step="1000" inputmode="numeric" placeholder="Contoh: 500000"></div>
  <button class="primary" id="add">+ MASUKKAN KE CELENGAN</button>
  <div class="field" style="margin-top:18px"><label for="goal">Target tabungan (Rupiah)</label><input id="goal" type="number" min="1" step="100000" inputmode="numeric" value="10000000"></div>
