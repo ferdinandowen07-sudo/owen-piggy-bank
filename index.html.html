@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101310">
+<title>Owen's Piggy Bank</title>
+<style>
+:root{color-scheme:dark;--bg:#101310;--panel:#1a201b;--muted:#a5afa6;--green:#72d69a;--line:#303a31}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#1c2b20 0,#101310 42%);color:#f4f7f4;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+main{max-width:560px;margin:auto;padding:28px 18px 48px}.top{text-align:center;padding:12px 0 20px}.eyebrow{color:var(--green);font-size:11px;letter-spacing:2px;font-weight:800}.pig{font-size:42px;margin:8px}.title{font-size:25px;font-weight:850;letter-spacing:.5px}.sub{color:var(--muted);font-size:13px;margin-top:6px}
+.card{background:rgba(26,32,27,.94);border:1px solid var(--line);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 12px 32px #0003}
+.balance{text-align:center}.amount{font-size:35px;font-weight:850;letter-spacing:-1px;margin:8px 0}.muted{color:var(--muted);font-size:12px}.bar{height:13px;background:#303a31;border-radius:99px;overflow:hidden;margin:17px 0 9px}.fill{height:100%;width:0;background:linear-gradient(90deg,#43b978,#9be6b5);border-radius:99px;transition:width .25s}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center}.pill{background:#203d2a;color:#a9f0c0;padding:7px 10px;border-radius:99px;font-size:12px;font-weight:750}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.stat{background:#121813;padding:13px;border-radius:14px}.stat strong{display:block;font-size:16px;margin-top:5px}
+h2{font-size:15px;margin:0 0 14px}.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}input{width:100%;background:#101510;color:white;border:1px solid #3b483d;border-radius:12px;padding:14px;font-size:16px;outline:none}input:focus{border-color:var(--green)}
+button{border:0;border-radius:13px;padding:14px 16px;font-size:14px;font-weight:800;cursor:pointer}.primary{background:var(--green);color:#102016;width:100%;margin-top:8px}.secondary{background:#28332a;color:#e8f1e9}.danger{background:#402525;color:#ffc1c1}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.history{list-style:none;padding:0;margin:0}.history li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.history li:last-child{border:0}.positive{color:var(--green);font-weight:800}.empty{color:var(--muted);text-align:center;padding:20px 0;font-size:13px}.milestones{display:flex;flex-wrap:wrap;gap:7px}.mile{border:1px solid var(--line);border-radius:99px;padding:8px 10px;color:var(--muted);font-size:11px}.mile.done{border-color:#427d57;color:#a9f0c0;background:#203d2a}.footer{text-align:center;color:#7f8a80;font-size:11px;padding:15px}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div class="eyebrow">PERSONAL SAVINGS TRACKER</div><div class="pig">🐷</div><div class="title">OWEN'S PIGGY BANK</div><div class="sub">Small deposits. Bigger dreams.</div></header>
+<section class="card balance">
+ <div class="muted">TOTAL SAVINGS</div><div class="amount" id="balance">Rp0</div>
+ <div class="row"><span class="pill" id="percent">0% COMPLETED</span><span class="muted" id="remaining">Sisa Rp10.000.000</span></div>
+ <div class="bar"><div class="fill" id="fill"></div></div>
+ <div class="row muted"><span>Progress menuju target</span><span id="targetLabel">Target Rp10.000.000</span></div>
+ <div class="stats"><div class="stat"><span class="muted">Setoran bulanan</span><strong>Rp500.000</strong></div><div class="stat"><span class="muted">Jumlah setoran</span><strong id="count">0 kali</strong></div></div>
+</section>
+<section class="card">
+ <h2>💚 Tambah setoran</h2>
+ <div class="field"><label for="deposit">Nominal setoran (Rupiah)</label><input id="deposit" type="number" min="1" step="1000" inputmode="numeric" placeholder="Contoh: 500000"></div>
+ <button class="primary" id="add">+ MASUKKAN KE CELENGAN</button>
+ <div class="field" style="margin-top:18px"><label for="goal">Target tabungan (Rupiah)</label><input id="goal" type="number" min="1" step="100000" inputmode="numeric" value="10000000"></div>
+ <button class="secondary" id="saveGoal" style="width:100%">Simpan target</button>
+</section>
+<section class="card">
+ <h2>🏆 Milestone</h2><div class="milestones" id="milestones"></div>
+</section>
+<section class="card">
+ <div class="row" style="margin-bottom:10px"><h2 style="margin:0">🧾 Riwayat setoran</h2><span class="muted">Terbaru dulu</span></div>
+ <ul class="history" id="history"></ul><div class="empty" id="empty">Belum ada setoran. Jadilah donatur pertamamu sendiri!</div>
+</section>
+<section class="card">
+ <h2>🔐 Backup data</h2><p class="muted">Data tersimpan di browser pada perangkat ini. Ekspor backup secara berkala agar riwayat tidak hilang jika data Safari dibersihkan.</p>
+ <div class="actions"><button class="secondary" id="export">Export backup</button><button class="secondary" id="importBtn">Import backup</button></div>
+ <input id="file" type="file" accept="application/json,.json" hidden>
+ <button class="danger" id="reset" style="width:100%;margin-top:10px">Reset semua data</button>
+</section>
+<div class="footer">Made for Owen · Keep showing up for your future 🤍</div>
+</main>
+<script>
+const KEY='owenPiggyBank_v1';
+const fmt=n=>'Rp'+Number(n).toLocaleString('id-ID');
+let data={balance:0,goal:10000000,history:[]};
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&typeof saved==='object')data={...data,...saved};}catch(e){}
+const $=id=>document.getElementById(id);
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));render();}
+function render(){
+ const pct=data.goal>0?Math.min(100,data.balance/data.goal*100):0;
+ $('balance').textContent=fmt(data.balance);$('percent').textContent=pct.toFixed(1)+'% COMPLETED';
+ $('remaining').textContent='Sisa '+fmt(Math.max(0,data.goal-data.balance));$('targetLabel').textContent='Target '+fmt(data.goal);
+ $('fill').style.width=pct+'%';$('count').textContent=data.history.length+' kali';$('goal').value=data.goal;
+ const ms=[1000000,2500000,5000000,7500000,10000000];
+ $('milestones').innerHTML=ms.map(n=>`<span class="mile ${data.balance>=n?'done':''}">${data.balance>=n?'✓ ':'🔒 '}${fmt(n)}</span>`).join('');
+ $('history').innerHTML=data.history.map(x=>`<li><span><strong>Setoran</strong><br><small class="muted">${new Date(x.date).toLocaleString('id-ID')}</small></span><span class="positive">+${fmt(x.amount)}</span></li>`).join('');
+ $('empty').style.display=data.history.length?'none':'block';
+}
+$('add').onclick=()=>{const n=Math.floor(Number($('deposit').value));if(!Number.isFinite(n)||n<=0){alert('Masukkan nominal setoran yang valid.');return;}data.balance+=n;data.history.unshift({amount:n,date:new Date().toISOString()});$('deposit').value='';persist();};
+$('saveGoal').onclick=()=>{const n=Math.floor(Number($('goal').value));if(!Number.isFinite(n)||n<=0){alert('Target harus lebih dari nol.');return;}data.goal=n;persist();alert('Target berhasil diperbarui!');};
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='owen-piggy-bank-backup.json';a.click();URL.revokeObjectURL(a.href);};
+$('importBtn').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(typeof d.balance!=='number'||typeof d.goal!=='number'||!Array.isArray(d.history))throw Error();data=d;persist();alert('Backup berhasil dipulihkan!');}catch(err){alert('File backup tidak valid.');}e.target.value='';};
+$('reset').onclick=()=>{if(confirm('Yakin ingin menghapus seluruh saldo dan riwayat? Export backup dulu jika masih dibutuhkan.')){data={balance:0,goal:10000000,history:[]};persist();}};
+render();
+</script>
+</body>
+</html>
